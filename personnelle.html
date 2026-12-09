@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr" x-data="app()" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Projets personnels - Ethan CARERI : web, modélisation 3D, montage vidéo.">
+<link rel="icon" type="image/svg+xml" href="assets/svg/logo.svg">
+<title>Projets personnels - Ethan CARERI</title>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+</script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { display: ['Fredoka', 'sans-serif'], body: ['Roboto', 'sans-serif'] },
+      colors: { bg: '#F0F7EE', primary: '#023B2C', secondary: '#DFCEB2', ink: '#222222' },
+    },
+  },
+};
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { font-family: 'Roboto', sans-serif; color: #222222; background: #F0F7EE; }
+  h1, h2, h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+  .nl { position: relative; }
+  .nl::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: currentColor; transition: width .25s cubic-bezier(.4,0,.2,1); }
+  .nl:hover::after, .nl.on::after { width: 100%; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .pf { overflow: hidden; background: #DFCEB2; }
+  .pf img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  [x-cloak] { display: none !important; }
+</style>
+</head>
+
+<body class="bg-bg text-ink antialiased">
+
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc ? 'pt-3' : ''">
+  <nav class="mx-auto flex items-center justify-between px-6 transition-all duration-300 relative"
+    :class="sc ? 'max-w-5xl h-12 bg-bg/90 backdrop-blur-md shadow-md shadow-primary/10 rounded-full border border-primary/10' : 'max-w-7xl h-16'"
+    aria-label="Navigation principale">
+    <a href="index.html" class="font-display font-semibold tracking-tight text-primary transition-all" :class="sc ? 'text-base' : 'text-xl'">
+      ethan<span class="text-secondary">.</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" role="list">
+      <li><a href="index.html" class="nl text-ink/70 hover:text-primary transition-colors">À propos</a></li>
+      <li><a href="mmi-s1.html" class="nl text-ink/70 hover:text-primary transition-colors">MMI S1</a></li>
+      <li><a href="mmi-s2.html" class="nl text-ink/70 hover:text-primary transition-colors">MMI S2</a></li>
+      <li><a href="personnelle.html" class="nl on text-primary">Mes réalisations</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 bg-primary text-bg font-medium rounded-full hover:bg-primary/90 transition-all"
+        :class="sc ? 'text-xs px-3.5 py-1.5' : 'text-sm px-5 py-2.5'">Me contacter</a>
+      <button @click="mm = !mm" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-primary/20" :aria-expanded="mm" aria-label="Menu">
+        <svg x-show="!mm" class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="mm" x-cloak class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak class="md:hidden mx-auto mt-2 max-w-5xl bg-bg border border-primary/10 rounded-2xl shadow-md shadow-primary/10">
+    <ul class="flex flex-col px-6 py-5 gap-4 text-base font-medium" role="list">
+      <li><a href="index.html" @click="mm = false" class="block text-ink/80">À propos</a></li>
+      <li><a href="mmi-s1.html" @click="mm = false" class="block text-ink/80">MMI S1</a></li>
+      <li><a href="mmi-s2.html" @click="mm = false" class="block text-ink/80">MMI S2</a></li>
+      <li><a href="personnelle.html" @click="mm = false" class="block text-primary">Mes réalisations</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section class="pt-40 pb-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="reveal text-xs font-medium text-primary/70 tracking-widest uppercase mb-3">Hors cursus</p>
+      <h1 class="reveal text-5xl md:text-6xl text-primary mb-6">Réalisations personnelles</h1>
+      <p class="reveal text-ink/60 max-w-2xl mx-auto">Une sélection de projets menés en dehors de la formation MMI : développement web, modélisation 3D, et montage vidéo.</p>
+    </div>
+  </section>
+
+  <section class="pb-24">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col gap-20">
+
+      <article class="reveal grid md:grid-cols-2 gap-10 items-center">
+        <div class="pf rounded-3xl aspect-[4/3] order-1">
+          <img src="assets/pics/projet/BeNovaa.PNG" alt="Capture d'écran de la page d'accueil du site BeNovaa développé par Ethan Careri" loading="lazy">
+        </div>
+        <div class="order-2">
+          <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">Développement web</span>
+          <h2 class="text-3xl md:text-4xl text-primary mb-4">BeNovaa - Création de sites web</h2>
+          <p class="text-ink/70 leading-relaxed mb-4">Agence web que je co-fonde. Conception et intégration de sites complets avec HTML, CSS, JavaScript, PHP, SQL, ainsi que la mise en place de l'hébergement.</p>
+          <p class="text-ink/60 text-sm mb-5">Activité non encore officiellement déclarée - aucun chiffre d'affaires officiel à ce jour.</p>
+          <a href="https://benovaa.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">benovaa.com →</a>
+          <div class="mt-5 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+            <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Développer</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal grid md:grid-cols-2 gap-10 items-center">
+        <div class="order-1 md:order-2 flex flex-col gap-5">
+          <div class="pf rounded-3xl aspect-[4/3] w-1/2 self-center">
+            <img src="assets/pics/projet/HorloCreaCorquis.PNG" alt="Croquis de conception de la plateforme HorloCrea de modding de montres" loading="lazy">
+          </div>
+          <div class="pf rounded-2xl aspect-video overflow-hidden w-1/2 self-center">
+            <video src="assets/vids/projets/assemplageMontre.mp4" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo d'assemblage d'une montre, illustrant le modding pour HorloCrea"></video>
+          </div>
+        </div>
+        <div class="order-2 md:order-1">
+          <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full mb-4">Concept · Web</span>
+          <h2 class="text-3xl md:text-4xl text-primary mb-4">HorloCrea - Modding de montres</h2>
+          <p class="text-ink/70 leading-relaxed mb-4">Concept d'une plateforme dédiée au modding de montres : permettre aux passionnés de personnaliser leurs garde-temps en ligne.</p>
+          <p class="text-ink/60 text-sm mb-5">À ce stade : croquis, dossier de conception et architecture. Le développement n'est pas encore lancé.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="assets/pics/projet/HorloCreaPcSite.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Maquette site (desktop) →</a>
+            <a href="assets/pics/projet/HorloCrea_mobile.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Maquette mobile →</a>
+          </div>
+          <div class="mt-5 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+            <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Concevoir</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal grid md:grid-cols-2 gap-10 items-center">
+        <div class="pf rounded-3xl aspect-[9/16] max-w-[225px] w-full mx-auto md:mx-0 order-1 overflow-hidden">
+          <video src="assets/vids/projets/itsgoodplayer_TikTok_1_2.mp4" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="Extrait d'un montage TikTok réalisé pour le créateur ItsGoodPlayer"></video>
+        </div>
+        <div class="order-2">
+          <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">Montage vidéo</span>
+          <h2 class="text-3xl md:text-4xl text-primary mb-4">Montages - ItsGoodPlayer</h2>
+          <p class="text-ink/70 leading-relaxed mb-4">Montages TikTok rémunérés pour le créateur de contenu <strong class="font-medium text-primary">ItsGoodPlayer</strong>.</p>
+          <p class="text-ink/60 text-sm">Cadrage rapide, transitions, sound design : un format court, calibré pour les codes du réseau.</p>
+          <div class="mt-5 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+            <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal">
+        <div class="grid md:grid-cols-2 gap-10 items-center mb-12">
+          <div class="rounded-3xl aspect-[4/3] order-1 md:order-2 bg-secondary/30 border border-primary/10 overflow-hidden relative">
+            <canvas class="model-viewer w-full h-full cursor-grab active:cursor-grabbing" data-model="./3Dmodels/Ethan.glb" aria-label="Autoportrait 3D d'Ethan Careri, modèle interactif"></canvas>
+            <span class="absolute bottom-3 left-3 text-[10px] font-medium uppercase tracking-widest text-primary/60 pointer-events-none">Glissez pour pivoter</span>
+          </div>
+          <div class="order-2 md:order-1">
+            <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full mb-4">Modélisation 3D · Fusion 360</span>
+            <h2 class="text-3xl md:text-4xl text-primary mb-4">Modélisation & impression 3D</h2>
+            <p class="text-ink/70 leading-relaxed mb-4">Modélisation 3D et conception de pièces fonctionnelles sur <strong class="font-medium text-primary">Fusion 360</strong>, puis impression. Chaque modèle ci-dessous est interactif : glissez pour le faire pivoter.</p>
+            <p class="text-ink/60 text-sm">Pièces réalisées : bodykits, coque et support de téléphone, distributeur d'eau pour gamelle, ainsi que des modèles personnels.</p>
+            <div class="mt-5 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+              <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Concevoir</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+
+          <figure class="flex flex-col">
+            <div class="rounded-2xl aspect-square bg-secondary/30 border border-primary/10 overflow-hidden relative">
+              <canvas class="model-viewer w-full h-full cursor-grab active:cursor-grabbing" data-model="./projets/3D/A365G.stl" aria-label="Modèle 3D de la pièce A365G conçue sur Fusion 360"></canvas>
+            </div>
+            <figcaption class="mt-3 text-sm font-medium text-primary">A365G <span class="text-ink/50 font-normal">· STL</span></figcaption>
+          </figure>
+
+          <figure class="flex flex-col">
+            <div class="rounded-2xl aspect-square bg-secondary/30 border border-primary/10 overflow-hidden relative">
+              <canvas class="model-viewer w-full h-full cursor-grab active:cursor-grabbing" data-model="./projets/3D/gamelle.obj" data-rot-x="-90" aria-label="Modèle 3D du distributeur automatique d'eau pour gamelle de chien"></canvas>
+            </div>
+            <figcaption class="mt-3 text-sm font-medium text-primary">Distributeur d'eau (gamelle) <span class="text-ink/50 font-normal">· OBJ</span></figcaption>
+          </figure>
+
+          <figure class="flex flex-col">
+            <div class="rounded-2xl aspect-square bg-secondary/30 border border-primary/10 overflow-hidden relative">
+              <canvas class="model-viewer w-full h-full cursor-grab active:cursor-grabbing" data-model="./projets/3D/nid%20fourmit.stl" aria-label="Modèle 3D d'un nid de fourmis"></canvas>
+            </div>
+            <figcaption class="mt-3 text-sm font-medium text-primary">Nid de fourmis <span class="text-ink/50 font-normal">· STL</span></figcaption>
+          </figure>
+
+          <figure class="flex flex-col">
+            <div class="rounded-2xl aspect-square bg-secondary/30 border border-primary/10 overflow-hidden relative">
+              <canvas class="model-viewer w-full h-full cursor-grab active:cursor-grabbing" data-model="./projets/3D/patteCannelle.stl" aria-label="Modèle 3D de la patte Cannelle imprimée"></canvas>
+            </div>
+            <figcaption class="mt-3 text-sm font-medium text-primary">Patte Cannelle <span class="text-ink/50 font-normal">· STL</span></figcaption>
+          </figure>
+
+        </div>
+
+        <figure class="mt-6">
+          <div class="pf rounded-2xl aspect-video overflow-hidden group max-w-2xl mx-auto">
+            <img src="projets/3D/supportTelephone.jpg" alt="Support de téléphone imprimé en 3D, monté en arche au-dessus d'un bureau pour filmer un montage de montre par le haut" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          </div>
+          <figcaption class="mt-3 text-sm text-ink/60 text-center">Support de téléphone imprimé, en situation : captation d'un montage de montre par le haut.</figcaption>
+        </figure>
+      </article>
+
+      <div class="reveal mt-12 text-center">
+        <p class="text-xs font-medium text-primary/70 tracking-widest uppercase mb-3">Lycée</p>
+        <h2 class="text-4xl md:text-5xl text-primary mb-6">Projets STI2D</h2>
+        <p class="text-ink/60 max-w-2xl mx-auto mb-12">Mes premiers pas dans le développement et l'ingénierie au travers de projets techniques mêlant matériel et logiciel.</p>
+      </div>
+
+      <article class="reveal grid md:grid-cols-2 gap-10 items-center">
+        <div class="pf rounded-3xl aspect-[4/3] order-1">
+          <img src="assets/pics/projet/RobotFootball.jpg" alt="Robot footballeur sur roues commandé par Arduino, projet STI2D d'Ethan Careri" loading="lazy">
+        </div>
+        <div class="order-2">
+          <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">Arduino · Bluetooth</span>
+          <h3 class="text-3xl md:text-4xl text-primary mb-4">Robot Footballeur</h3>
+          <p class="text-ink/70 leading-relaxed mb-4">Projet de robot jouant au football. J'ai réalisé la liaison Bluetooth entre un smartphone et la carte Arduino contrôlant les moteurs. J'ai également programmé des séquences de mouvements pour qu'il puisse se déplacer et tirer.</p>
+          <div class="mt-5 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+            <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Développer</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal grid md:grid-cols-2 gap-10 items-center">
+        <div class="pf rounded-3xl aspect-[4/3] order-1 md:order-2">
+          <img src="assets/pics/projet/mainRobotisée.jpg" alt="Main robotique articulée signant en langage des signes, projet STI2D passé sur France 3" loading="lazy">
+        </div>
+        <div class="order-2 md:order-1">
+          <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full mb-4">C++ · App Mobile</span>
+          <h3 class="text-3xl md:text-4xl text-primary mb-4">Main Robotique (France 3)</h3>
+          <p class="text-ink/70 leading-relaxed mb-4">Application pour envoyer des phrases à une main robotique via Bluetooth. Le but : signer une phrase en langage des signes pour les personnes sourdes et malentendantes. <strong class="font-medium text-primary">Le projet est passé sur France 3.</strong></p>
+          <a href="https://www.youtube.com/watch?v=3GrjqeJ0mw8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Voir le reportage vidéo →</a>
+          <div class="mt-5 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+            <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Développer</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal grid md:grid-cols-2 gap-10 items-center">
+        <div class="pf rounded-3xl aspect-[4/3] order-1">
+          <img src="assets/pics/projet/pao.webp" alt="Pao de frappe connecté SparFast mesurant la puissance des coups, projet STI2D" loading="lazy">
+        </div>
+        <div class="order-2">
+          <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full mb-4">Web · Algorithmique</span>
+          <h3 class="text-3xl md:text-4xl text-primary mb-4">Projet SparFast</h3>
+          <p class="text-ink/70 leading-relaxed mb-4">Coussin connecté pour les sports de combats (puissance, vitesse, précision des coups). J'ai conçu la partie développement web pour afficher les données en temps réel et développé l'algorithme calculant les statistiques via triangulation de capteurs de pression et d'accéléromètres.</p>
+          <div class="mt-5 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+            <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Développer</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-primary/10 bg-bg">
+  <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-ink/60 text-center">© <span id="yr"></span> Eliott. All rights reserved. <br> Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary transition-colors">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary transition-colors">ThemeWagon</a> • Modifié par Ethan CARERI</div>
+</footer>
+
+<script type="module">
+  import { initModelViewer } from './assets/js/model-viewer.js';
+  const obs = new IntersectionObserver((entries, o) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        const d = e.target.dataset;
+        initModelViewer({
+          canvas: e.target,
+          modelPath: d.model,
+          rotX: d.rotX !== undefined ? +d.rotX : null,
+          rotY: d.rotY !== undefined ? +d.rotY : 0,
+          rotZ: d.rotZ !== undefined ? +d.rotZ : 0,
+        });
+        o.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '200px' });
+  document.querySelectorAll('canvas.model-viewer').forEach((c) => obs.observe(c));
+</script>
+
+<script>
+function app() {
+  return {
+    mm: false, sc: false,
+    init() {
+      window.addEventListener('scroll', () => { this.sc = window.scrollY > 20; }, { passive: true });
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    }
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr" x-data="app()" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ethan CARERI - Étudiant MMI. Portfolio créatif : design, web et motion.">
+<meta name="author" content="Ethan CARERI">
+<meta property="og:title" content="Ethan CARERI - Portfolio MMI">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/svg/logo.svg">
+<title>Ethan CARERI - Portfolio MMI</title>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+</script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Fredoka', 'sans-serif'],
+        body: ['Roboto', 'sans-serif'],
+      },
+      colors: {
+        bg: '#F0F7EE',
+        primary: '#023B2C',
+        secondary: '#DFCEB2',
+        ink: '#222222',
+      },
+    },
+  },
+};
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { font-family: 'Roboto', sans-serif; color: #222222; background: #F0F7EE; }
+  h1, h2, h3, h4, h5, h6 { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    pointer-events: none; z-index: 0; opacity: .25;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #023B2C; border-radius: 99px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
+
+  .nl { position: relative; }
+  .nl::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: currentColor; transition: width .25s cubic-bezier(.4,0,.2,1); }
+  .nl:hover::after, .nl.on::after { width: 100%; }
+
+  .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; will-change: transform; }
+  @keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+  .marquee-item {
+    font-family: 'Fredoka', sans-serif; font-weight: 700;
+    font-size: 22vw; line-height: .9; letter-spacing: -0.04em;
+    padding-right: 4rem; color: rgba(2,59,44,0.06);
+    white-space: nowrap; text-transform: uppercase;
+  }
+
+  .hero-canvas-wrap { position: absolute; inset: 0; z-index: 10; overflow: hidden; display: block; cursor: grab; width: 100%; height: 100%; }
+  .hero-canvas-wrap:active { cursor: grabbing; }
+
+  .pf { overflow: hidden; background: #DFCEB2; }
+  .pf img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-h { transition: transform .28s cubic-bezier(.4,0,.2,1), border-color .18s; }
+  .card-h:hover { transform: translateY(-4px); }
+  .stag { transition: border-color .18s; }
+  [x-cloak] { display: none !important; }
+</style>
+</head>
+
+<body class="bg-bg text-ink antialiased">
+
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc ? 'pt-3' : ''">
+  <nav class="mx-auto flex items-center justify-between px-6 transition-all duration-300 relative"
+    :class="sc ? 'max-w-5xl h-12 bg-bg/90 backdrop-blur-md shadow-md shadow-primary/10 rounded-full border border-primary/10' : 'max-w-7xl h-16'"
+    aria-label="Navigation principale">
+    <a href="index.html" class="font-display font-semibold tracking-tight text-primary transition-all" :class="sc ? 'text-base' : 'text-xl'">
+      ethan<span class="text-secondary">.</span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" role="list">
+      <li><a href="index.html" class="nl on text-primary">À propos</a></li>
+      <li><a href="mmi-s1.html" class="nl text-ink/70 hover:text-primary transition-colors">MMI S1</a></li>
+      <li><a href="mmi-s2.html" class="nl text-ink/70 hover:text-primary transition-colors">MMI S2</a></li>
+      <li><a href="personnelle.html" class="nl text-ink/70 hover:text-primary transition-colors">Mes réalisations</a></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 bg-primary text-bg font-medium rounded-full hover:bg-primary/90 transition-all"
+        :class="sc ? 'text-xs px-3.5 py-1.5' : 'text-sm px-5 py-2.5'">
+        Me contacter
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+      <button @click="mm = !mm" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-primary/20" :aria-expanded="mm" aria-label="Menu">
+        <svg x-show="!mm" class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="mm" x-cloak class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div x-show="mm" x-cloak class="md:hidden mx-auto mt-2 max-w-5xl bg-bg border border-primary/10 rounded-2xl shadow-md shadow-primary/10">
+    <ul class="flex flex-col px-6 py-5 gap-4 text-base font-medium" role="list">
+      <li><a href="index.html" @click="mm = false" class="block text-primary">Sur moi</a></li>
+      <li><a href="mmi-s1.html" @click="mm = false" class="block text-ink/80">MMI S1</a></li>
+      <li><a href="mmi-s2.html" @click="mm = false" class="block text-ink/80">MMI S2</a></li>
+      <li><a href="personnelle.html" @click="mm = false" class="block text-ink/80">Mes réalisations</a></li>
+      <li><a href="index.html#contact" @click="mm = false" class="block text-ink/80">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section id="hero" class="relative pt-28 md:pt-32 pb-12 md:pb-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="reveal relative h-[80vh] md:h-[85vh] w-full rounded-[2.5rem] md:rounded-[3.5rem] bg-bg/40 border border-secondary/40 overflow-hidden shadow-2xl shadow-primary/5 flex items-center justify-center">
+
+        <div class="absolute inset-0 flex items-center pointer-events-none z-0 overflow-hidden whitespace-nowrap" aria-hidden="true">
+          <div class="marquee-track">
+            <span class="marquee-item">Ethan CARERI&nbsp;</span>
+            <span class="marquee-item">Ethan CARERI&nbsp;</span>
+            <span class="marquee-item">Ethan CARERI&nbsp;</span>
+            <span class="marquee-item">Ethan CARERI&nbsp;</span>
+          </div>
+        </div>
+
+        <canvas id="hero-canvas" class="hero-canvas-wrap" aria-label="Modèle 3D - Ethan"></canvas>
+
+        <div class="absolute bottom-8 left-8 md:bottom-12 md:left-12 z-20 pointer-events-none">
+          <span class="inline-block px-4 py-1.5 bg-primary text-bg rounded-full text-[10px] font-bold uppercase tracking-[0.2em] mb-4">
+            Étudiant MMI
+          </span>
+          <h1 class="font-display font-semibold text-4xl md:text-6xl text-primary tracking-tight leading-none">
+            Ethan<br>Careri<span class="text-secondary">.</span>
+          </h1>
+        </div>
+
+        <div class="absolute bottom-8 right-8 md:bottom-12 md:right-12 z-20 text-right pointer-events-none hidden md:block">
+          <p class="text-ink/40 text-xs font-medium uppercase tracking-[0.2em] mb-2">Basé en France</p>
+          <p class="text-primary font-display font-semibold text-lg md:text-xl">
+            Disponible pour stage - 2026
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="py-24 bg-secondary/40">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12 max-w-2xl">
+        <p class="reveal text-xs font-medium text-primary/70 tracking-widest uppercase mb-3">Ce que je fais</p>
+        <h2 class="reveal d1 text-4xl md:text-5xl text-primary">Cinq compétences clés</h2>
+        <p class="reveal d2 text-ink/70 leading-relaxed mt-4">Le BUT MMI s'articule autour de cinq compétences. Voici les ressources que j'y travaille, enrichies de mes compétences perso.</p>
+        <div class="reveal d3 flex flex-wrap items-center gap-x-6 gap-y-2 mt-5 text-xs font-medium text-ink/60">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary/25" aria-hidden="true"></span>Ressources du cursus MMI</span>
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>Compétences perso</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
+
+        <article class="reveal d1 card-h group bg-bg rounded-2xl p-8 border border-primary/10 hover:border-primary/40 flex flex-col lg:col-span-2">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors shrink-0">
+              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <span class="font-display font-semibold text-5xl text-primary/10 leading-none select-none">01</span>
+          </div>
+          <h3 class="text-xl text-primary mb-2">Comprendre</h3>
+          <p class="text-sm text-ink/70 leading-relaxed mb-6">Analyser les écosystèmes numériques, décrypter les usages et cerner les besoins des utilisateurs.</p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Culture numérique</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Économie, gestion &amp; droit du numérique</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Traitement de l'information</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Anglais</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Veille techno</span>
+          </div>
+        </article>
+
+        <article class="reveal d2 card-h group bg-bg rounded-2xl p-8 border border-primary/10 hover:border-primary/40 flex flex-col lg:col-span-2">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors shrink-0">
+              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <span class="font-display font-semibold text-5xl text-primary/10 leading-none select-none">02</span>
+          </div>
+          <h3 class="text-xl text-primary mb-2">Concevoir</h3>
+          <p class="text-sm text-ink/70 leading-relaxed mb-6">Imaginer des interfaces et expériences claires, esthétiques et accessibles.</p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Production graphique</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Culture artistique</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Ergonomie &amp; accessibilité</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Figma</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Design d'interface</span>
+          </div>
+        </article>
+
+        <article class="reveal d3 card-h group bg-bg rounded-2xl p-8 border border-primary/10 hover:border-primary/40 flex flex-col lg:col-span-2">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors shrink-0">
+              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </div>
+            <span class="font-display font-semibold text-5xl text-primary/10 leading-none select-none">03</span>
+          </div>
+          <h3 class="text-xl text-primary mb-2">Exprimer</h3>
+          <p class="text-sm text-ink/70 leading-relaxed mb-6">Raconter une histoire avec l'image, le son et la 3D.</p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Production audio &amp; vidéo</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Écriture multimédia &amp; narration</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Montage (Premiere, After Effects)</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Blender</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Fusion 360</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Impression 3D</span>
+          </div>
+        </article>
+
+        <article class="reveal d4 card-h group bg-bg rounded-2xl p-8 border border-primary/10 hover:border-primary/40 flex flex-col lg:col-span-3">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors shrink-0">
+              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <span class="font-display font-semibold text-5xl text-primary/10 leading-none select-none">04</span>
+          </div>
+          <h3 class="text-xl text-primary mb-2">Développer</h3>
+          <p class="text-sm text-ink/70 leading-relaxed mb-6">Construire des sites et dispositifs interactifs performants et bien structurés.</p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Intégration (HTML/CSS)</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Développement web</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Hébergement</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Système d'information</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Gestion de contenus</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">JavaScript</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">PHP / SQL</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Tailwind CSS</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">Three.js</span>
+          </div>
+        </article>
+
+        <article class="reveal d4 card-h group bg-bg rounded-2xl p-8 border border-primary/10 hover:border-primary/40 flex flex-col lg:col-span-3">
+          <div class="flex items-start justify-between mb-6">
+            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors shrink-0">
+              <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="font-display font-semibold text-5xl text-primary/10 leading-none select-none">05</span>
+          </div>
+          <h3 class="text-xl text-primary mb-2">Entreprendre</h3>
+          <p class="text-sm text-ink/70 leading-relaxed mb-6">Piloter un projet et porter une stratégie de communication.</p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Gestion de projet</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Stratégies de communication &amp; marketing</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Expression &amp; communication</span>
+            <span class="text-xs bg-primary/5 text-primary/80 px-3 py-1 rounded-full">Projet personnel &amp; professionnel</span>
+            <span class="text-xs bg-secondary/70 text-primary font-medium px-3 py-1 rounded-full">BeNovaa</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+        <div>
+          <p class="reveal text-xs font-medium text-primary/70 tracking-widest uppercase mb-3">Portfolio</p>
+          <h2 class="reveal d1 text-4xl md:text-5xl text-primary">Mes projets</h2>
+        </div>
+        <a href="personnelle.html" class="reveal d1 text-sm font-medium text-primary nl self-start sm:self-auto">Tous les projets →</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <a href="mmi-s1.html" class="card-h reveal d1 group rounded-2xl overflow-hidden bg-bg border border-primary/10 hover:border-primary/40 block">
+          <div class="pf w-full h-48">
+            <img src="assets/pics/sae/101.PNG" alt="Projets MMI Semestre 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full">Académique</span>
+            <h3 class="text-xl text-primary mt-3 mb-1.5">MMI - Semestre 1</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-4">Travaux et projets de la première moitié de l'année, organisés par matière.</p>
+            <span class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Découvrir →</span>
+          </div>
+        </a>
+
+        <a href="mmi-s2.html" class="card-h reveal d2 group rounded-2xl overflow-hidden bg-bg border border-primary/10 hover:border-primary/40 block">
+          <div class="pf w-full h-48">
+            <video src="sae/saeS2/UrbanPulse/Motion_UrbanPulse.mp4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay muted loop playsinline preload="metadata" aria-label="Motion design promotionnel du festival Urban Pulse - Projets MMI Semestre 2"></video>
+          </div>
+          <div class="p-6">
+            <span class="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full">Académique</span>
+            <h3 class="text-xl text-primary mt-3 mb-1.5">MMI - Semestre 2</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-4">Projets et productions du second semestre - bientôt en ligne.</p>
+            <span class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Découvrir →</span>
+          </div>
+        </a>
+
+        <a href="personnelle.html" class="card-h reveal d3 group rounded-2xl overflow-hidden bg-bg border border-primary/10 hover:border-primary/40 block">
+          <div class="pf w-full h-48">
+            <img src="assets/pics/projet/BeNovaa.PNG" alt="Projets personnels" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full">Personnel - académique</span>
+            <h3 class="text-xl text-primary mt-3 mb-1.5">Mes réalisations</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-4">Web, modélisation 3D, montage vidéo - mes initiatives hors cursus.</p>
+            <span class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Découvrir →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-24 bg-secondary/40">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+
+        <div class="reveal order-2 md:order-1">
+          <div class="pf w-full aspect-square max-w-sm mx-auto rounded-3xl">
+            <img src="assets/pics/Ethan.png" alt="Photo de profil d'Ethan CARERI" loading="lazy">
+          </div>
+        </div>
+
+        <div class="order-1 md:order-2">
+          <p class="reveal text-xs font-medium text-primary/70 tracking-widest uppercase mb-3">À propos</p>
+          <h2 class="reveal d1 text-4xl md:text-5xl text-primary leading-tight mb-6">Faisons connaissance</h2>
+          <p class="reveal d2 text-ink/70 leading-relaxed mb-4">
+            Je m'appelle Ethan Careri, étudiant en <strong class="font-medium text-primary">première année de BUT MMI</strong>. J'adore la modélisation 3D, l'audiovisuel, le montage, le développement web et l'informatique en général.
+          </p>
+          <p class="reveal d3 text-ink/70 leading-relaxed mb-8">
+            Je suis aussi passionné par des sujets un peu plus inattendus : les <strong class="font-medium text-primary">montres</strong>, les <strong class="font-medium text-primary">insectes</strong> et la <strong class="font-medium text-primary">randonnée</strong>. À côté de l'écran, je fais aussi de la musculation.
+          </p>
+          <div class="reveal d4">
+            <p class="text-xs font-medium text-ink/60 uppercase tracking-widest mb-3">Stack & outils</p>
+            <div class="flex flex-wrap gap-2" role="list" aria-label="Compétences">
+              <span role="listitem" class="stag text-sm bg-bg border border-primary/15 text-primary px-3.5 py-1.5 rounded-full hover:border-primary">HTML / CSS</span>
+              <span role="listitem" class="stag text-sm bg-bg border border-primary/15 text-primary px-3.5 py-1.5 rounded-full hover:border-primary">JavaScript</span>
+              <span role="listitem" class="stag text-sm bg-bg border border-primary/15 text-primary px-3.5 py-1.5 rounded-full hover:border-primary">PHP / SQL</span>
+              <span role="listitem" class="stag text-sm bg-bg border border-primary/15 text-primary px-3.5 py-1.5 rounded-full hover:border-primary">Tailwind CSS</span>
+              <span role="listitem" class="stag text-sm bg-bg border border-primary/15 text-primary px-3.5 py-1.5 rounded-full hover:border-primary">Fusion 360</span>
+              <span role="listitem" class="stag text-sm bg-bg border border-primary/15 text-primary px-3.5 py-1.5 rounded-full hover:border-primary">Three.js</span>
+              <span role="listitem" class="stag text-sm bg-bg border border-primary/15 text-primary px-3.5 py-1.5 rounded-full hover:border-primary">Figma</span>
+              <span role="listitem" class="stag text-sm bg-bg border border-primary/15 text-primary px-3.5 py-1.5 rounded-full hover:border-primary">Impression 3D</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="recent" class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+        <div>
+          <p class="reveal text-xs font-medium text-primary/70 tracking-widest uppercase mb-3">Sélection</p>
+          <h2 class="reveal d1 text-4xl md:text-5xl text-primary">Mes meilleurs projets</h2>
+        </div>
+        <a href="personnelle.html" class="reveal d1 text-sm font-medium text-primary nl self-start sm:self-auto">Voir tout →</a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <article class="card-h reveal d1 group rounded-2xl overflow-hidden bg-bg border border-primary/10 hover:border-primary/40 flex flex-col">
+          <div class="pf w-full h-44">
+            <img src="assets/pics/projet/mainRobotis%C3%A9e.jpg" alt="Main robotique signant en langage des signes" class="transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full self-start">STI2D · Arduino</span>
+            <h3 class="text-xl text-primary mt-3 mb-1.5">Main robotique</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-4 flex-1">Application Bluetooth pilotant une main robotique qui signe des phrases en langage des signes. Projet présenté sur France 3.</p>
+            <a href="https://www.youtube.com/watch?v=3GrjqeJ0mw8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl self-start">Voir la vidéo →</a>
+            <div class="mt-4 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+              <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Développer</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-h reveal d2 group rounded-2xl overflow-hidden bg-bg border border-primary/10 hover:border-primary/40 flex flex-col">
+          <div class="pf w-full h-44">
+            <video src="sae/saeS2/UrbanPulse/Motion_UrbanPulse.mp4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay muted loop playsinline preload="metadata" aria-label="Motion design promotionnel du festival Urban Pulse"></video>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full self-start">SAE 202 · MMI S2</span>
+            <h3 class="text-xl text-primary mt-3 mb-1.5">Urban Pulse</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-4 flex-1">Conception globale d'un festival de musique urbaine : stratégie de communication, gestion de projet et motion design promotionnel pour annoncer l'événement.</p>
+            <a href="mmi-s2.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl self-start">Voir le projet →</a>
+            <div class="mt-4 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Concevoir</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Entreprendre</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.05</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.06</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.10</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.17</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-h reveal d3 group rounded-2xl overflow-hidden bg-bg border border-primary/10 hover:border-primary/40 flex flex-col">
+          <div class="pf w-full h-44">
+            <img src="assets/pics/projet/BeNovaa.PNG" alt="Site web BeNovaa" class="transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full self-start">Personnel · Web</span>
+            <h3 class="text-xl text-primary mt-3 mb-1.5">BeNovaa</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-4 flex-1">Création et hébergement de sites web sur mesure. Développement full-stack : HTML, CSS, JS, PHP et SQL.</p>
+            <a href="https://benovaa.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl self-start">benovaa.com →</a>
+            <div class="mt-4 pt-4 border-t border-primary/10 flex flex-wrap items-center gap-2">
+              <span class="text-[10px] uppercase tracking-widest text-ink/40">Compétence MMI</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Développer</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-h reveal d4 group rounded-2xl overflow-hidden bg-bg border border-primary/10 hover:border-primary/40 flex flex-col">
+          <div class="pf w-full h-44">
+            <video src="assets/vids/sae/S1/SAE104-un-dernier-souffle.mp4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" autoplay muted loop playsinline preload="metadata" aria-label="Court-métrage Un dernier souffle, prévention sur le vapotage"></video>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <span class="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full self-start">SAE 104 · MMI S1</span>
+            <h3 class="text-xl text-primary mt-3 mb-1.5">Un dernier souffle</h3>
+            <p class="text-sm text-ink/70 leading-relaxed mb-4 flex-1">Court-métrage de sensibilisation aux dangers du vapotage chez les jeunes. Écriture du scénario, réalisation, prise de vue et montage vidéo en équipe.</p>
+            <a href="mmi-s1.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl self-start">Voir le projet →</a>
+            <div class="mt-4 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.01</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.07</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.10</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.14</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="bg-primary rounded-3xl p-10 md:p-16 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-secondary/30 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute bottom-0 left-0 w-40 h-40 bg-secondary/20 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 grid md:grid-cols-2 gap-12 items-start">
+
+          <div>
+            <p class="reveal text-xs font-medium text-secondary tracking-widest uppercase mb-3">Contact</p>
+            <h2 class="reveal d1 text-4xl md:text-5xl text-bg leading-tight mb-5">Travaillons<br>ensemble</h2>
+            <p class="reveal d2 text-bg/70 leading-relaxed mb-8">Stage, freelance, collaboration : je suis ouvert aux missions courtes ou longues. Écrivez-moi, je réponds vite.</p>
+
+            <div class="reveal d3 flex flex-col gap-4">
+              <a href="mailto:ethan.careri@gmail.com" class="group flex items-center gap-3 text-bg/80 hover:text-bg transition-colors">
+                <span class="w-9 h-9 flex items-center justify-center bg-bg/10 rounded-lg group-hover:bg-secondary/30 transition-colors shrink-0">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </span>
+                <span class="text-sm">ethan.careri@gmail.com</span>
+              </a>
+              <a href="https://www.linkedin.com/in/ethan-careri-276335397/" class="group flex items-center gap-3 text-bg/80 hover:text-bg transition-colors">
+                <span class="w-9 h-9 flex items-center justify-center bg-bg/10 rounded-lg group-hover:bg-secondary/30 transition-colors shrink-0">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </span>
+                <span class="text-sm">linkedin.com</span>
+              </a>
+              </a>
+            </div>
+
+            <a href="assets/pdf/CV.pdf" download="CV-Ethan-Careri.pdf"
+              class="reveal d4 group mt-8 inline-flex items-center gap-3 bg-secondary text-primary font-display font-semibold text-sm px-6 py-3.5 rounded-xl hover:bg-bg transition-colors">
+              <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+              Télécharger mon CV
+            </a>
+          </div>
+
+          <div class="reveal d2">
+            <form action="#" method="POST" novalidate>
+              <div class="flex flex-col gap-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="fname" class="block text-xs font-medium text-bg/70 mb-1.5">Nom *</label>
+                    <input type="text" id="fname" name="name" placeholder="Marie Dupont" required autocomplete="name"
+                      class="w-full bg-bg/10 border border-bg/20 text-bg text-sm rounded-xl px-4 py-3 placeholder-bg/40 focus:outline-none focus:border-secondary transition-colors">
+                  </div>
+                  <div>
+                    <label for="femail" class="block text-xs font-medium text-bg/70 mb-1.5">Email *</label>
+                    <input type="email" id="femail" name="email" placeholder="marie@entreprise.com" required autocomplete="email"
+                      class="w-full bg-bg/10 border border-bg/20 text-bg text-sm rounded-xl px-4 py-3 placeholder-bg/40 focus:outline-none focus:border-secondary transition-colors">
+                  </div>
+                </div>
+                <div>
+                  <label for="fsubject" class="block text-xs font-medium text-bg/70 mb-1.5">Sujet</label>
+                  <input type="text" id="fsubject" name="subject" placeholder="Proposition de stage"
+                    class="w-full bg-bg/10 border border-bg/20 text-bg text-sm rounded-xl px-4 py-3 placeholder-bg/40 focus:outline-none focus:border-secondary transition-colors">
+                </div>
+                <div>
+                  <label for="fmessage" class="block text-xs font-medium text-bg/70 mb-1.5">Message *</label>
+                  <textarea id="fmessage" name="message" rows="4" placeholder="Parlez-moi de votre projet..." required
+                    class="w-full bg-bg/10 border border-bg/20 text-bg text-sm rounded-xl px-4 py-3 placeholder-bg/40 focus:outline-none focus:border-secondary transition-colors resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-secondary text-primary font-display font-semibold text-sm py-3.5 rounded-xl hover:bg-bg transition-colors">
+                  Envoyer le message →
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-primary/10 bg-bg">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-ink/60">© <span id="yr"></span> Eliott. All rights reserved. <br> Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary transition-colors">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary transition-colors">ThemeWagon</a> • Modifié par Ethan CARERI</p>
+    <p class="text-xs text-ink/50">Construit avec
+      <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank" class="hover:text-primary transition-colors">Tailwind CSS</a>,
+      <a href="https://alpinejs.dev" rel="noopener noreferrer" target="_blank" class="hover:text-primary transition-colors">Alpine.js</a> &
+      <a href="https://threejs.org" rel="noopener noreferrer" target="_blank" class="hover:text-primary transition-colors">Three.js</a>
+    </p>
+  </div>
+</footer>
+
+<script type="module">
+  import { initScene } from './assets/js/three-scene.js';
+  initScene({
+    canvas: document.getElementById('hero-canvas'),
+    modelPath: './3Dmodels/Ethan.glb'
+  });
+</script>
+
+<script>
+function app() {
+  return {
+    mm: false,
+    sc: false,
+    init() {
+      window.addEventListener('scroll', () => { this.sc = window.scrollY > 20; }, { passive: true });
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    }
+  }
+}
+</script>
+
+</body>
+</html>

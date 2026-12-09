@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr" x-data="app()" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Projets MMI Semestre 2 - Ethan CARERI">
+<link rel="icon" type="image/svg+xml" href="assets/svg/logo.svg">
+<title>MMI S2 - Ethan CARERI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { display: ['Fredoka', 'sans-serif'], body: ['Roboto', 'sans-serif'] },
+      colors: { bg: '#F0F7EE', primary: '#023B2C', secondary: '#DFCEB2', ink: '#222222' },
+    },
+  },
+};
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { font-family: 'Roboto', sans-serif; color: #222222; background: #F0F7EE; }
+  h1, h2, h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+  .nl { position: relative; }
+  .nl::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: currentColor; transition: width .25s cubic-bezier(.4,0,.2,1); }
+  .nl:hover::after, .nl.on::after { width: 100%; }
+  [x-cloak] { display: none !important; }
+</style>
+</head>
+
+<body class="bg-bg text-ink antialiased">
+
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc ? 'pt-3' : ''">
+  <nav class="mx-auto flex items-center justify-between px-6 transition-all duration-300 relative"
+    :class="sc ? 'max-w-5xl h-12 bg-bg/90 backdrop-blur-md shadow-md shadow-primary/10 rounded-full border border-primary/10' : 'max-w-7xl h-16'"
+    aria-label="Navigation principale">
+    <a href="index.html" class="font-display font-semibold tracking-tight text-primary transition-all" :class="sc ? 'text-base' : 'text-xl'">
+      ethan<span class="text-secondary">.</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" role="list">
+      <li><a href="index.html" class="nl text-ink/70 hover:text-primary transition-colors">À propos</a></li>
+      <li><a href="mmi-s1.html" class="nl text-ink/70 hover:text-primary transition-colors">MMI S1</a></li>
+      <li><a href="mmi-s2.html" class="nl on text-primary">MMI S2</a></li>
+      <li><a href="personnelle.html" class="nl text-ink/70 hover:text-primary transition-colors">Mes réalisations</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 bg-primary text-bg font-medium rounded-full hover:bg-primary/90 transition-all"
+        :class="sc ? 'text-xs px-3.5 py-1.5' : 'text-sm px-5 py-2.5'">Me contacter</a>
+      <button @click="mm = !mm" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-primary/20" :aria-expanded="mm" aria-label="Menu">
+        <svg x-show="!mm" class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="mm" x-cloak class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak class="md:hidden mx-auto mt-2 max-w-5xl bg-bg border border-primary/10 rounded-2xl shadow-md shadow-primary/10">
+    <ul class="flex flex-col px-6 py-5 gap-4 text-base font-medium" role="list">
+      <li><a href="index.html" @click="mm = false" class="block text-ink/80">À propos</a></li>
+      <li><a href="mmi-s1.html" @click="mm = false" class="block text-ink/80">MMI S1</a></li>
+      <li><a href="mmi-s2.html" @click="mm = false" class="block text-primary">MMI S2</a></li>
+      <li><a href="personnelle.html" @click="mm = false" class="block text-ink/80">Mes réalisations</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="pt-40 pb-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="reveal text-xs font-medium text-primary/70 tracking-widest uppercase mb-3">Académique</p>
+      <h1 class="reveal text-5xl md:text-6xl text-primary mb-6">Projets MMI — Semestre 2</h1>
+      <p class="reveal text-ink/60 max-w-2xl mx-auto">Mes réalisations au cours du second semestre en MMI, marquant l'évolution de mes compétences en gestion de projet et en stratégie de communication.</p>
+    </div>
+  </section>
+
+  <section class="pb-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/sae/204.PNG" alt="Aperçu du projet SAE 204" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openImage('assets/pics/sae/204.PNG')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Agrandir l'image">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">SAE</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">204</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">SAE 204 — Portfolio</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Conception et développement de mon portfolio numérique de semestre 2. Mise en valeur des compétences et des réalisations acquises au cours de la formation MMI.</p>
+            <div class="mt-auto pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Entreprendre</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.06</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.19</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <video src="sae/saeS2/UrbanPulse/Motion_UrbanPulse.mp4" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="Motion design du festival Urban Pulse"></video>
+            <button @click="openVideo('sae/saeS2/UrbanPulse/Motion_UrbanPulse.mp4')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Visionner le motion design Urban Pulse">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">SAE</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">202</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">SAE 202 — Urban Pulse</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Conception globale d'un festival de musique urbaine « Urban Pulse » : stratégie de communication, dossier de gestion de projet (GDP), note d'intention et présentation orale en anglais. Réalisation d'un motion design promotionnel pour annoncer l'événement.</p>
+            <div class="flex flex-wrap gap-4 mt-auto">
+              <a href="./sae/saeS2/UrbanPulse/DOSSIER%20GDP%20-%20URBAN%20PULSE.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Dossier GDP →</a>
+              <a href="./sae/saeS2/UrbanPulse/DOSSIER%20STRAT%20DE%20COM%20-%20URBAN%20PULSE.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Strat. de Com →</a>
+              <a href="./sae/saeS2/UrbanPulse/NOTE%20D%E2%80%99INTENTION%20_%20festival_.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Note d'intention →</a>
+              <a href="assets/vids/sae/S2/anglais202.mp4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Vidéo anglais →</a>
+            </div>
+            <div class="mt-5 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Concevoir</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Entreprendre</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.01</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.05</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.06</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.07</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.10</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.17</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.18</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <video src="assets/vids/travaux/S2/BlenderAvion.mp4" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="Animation 3D lowpoly réalisée sous Blender"></video>
+            <button @click="openVideo('assets/vids/travaux/S2/BlenderAvion.mp4')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Visionner l'animation 3D Blender">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full font-medium">Travail</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">3D — Blender</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">Animation 3D — Lowpoly</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Court film d'animation 3D lowpoly d'une minute, mettant en scène un pilote, un avion, un missile et un cockpit. Modélisation, animation et rendu vidéo réalisés sous Blender.</p>
+            <div class="mt-auto pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.09</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.10</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/travaux/infographie.png" alt="Infographie sur un cosplayeur du médecin de la peste" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openImage('assets/pics/travaux/infographie.png')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Agrandir l'image">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full font-medium">Travail</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">Graphisme</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">Infographie — Médecin de la peste</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Infographie réalisée à partir d'une rencontre avec un cosplayeur du médecin de la peste lors du festival des Imaginales 2026, en sortie scolaire. Travail de mise en page et de hiérarchisation de l'information.</p>
+            <div class="mt-auto pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.08</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.09</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.16</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/travaux/carousel/1.png" alt="Aperçu du carrousel de présentation" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openCarousel(['assets/pics/travaux/carousel/1.png','assets/pics/travaux/carousel/2.png','assets/pics/travaux/carousel/3.png','assets/pics/travaux/carousel/4.png','assets/pics/travaux/carousel/5.png','assets/pics/travaux/carousel/6.png'])" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Déplier le carrousel de présentation">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full font-medium">Travail</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">PPP &amp; GDP</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">Carrousel de présentation</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">CV visuel sous forme de carrousel, présentant mon profil, mes compétences et mes projets. Réalisé en Projet Personnel et Professionnel et en Gestion de projet.</p>
+            <div class="flex flex-wrap gap-3 mt-auto">
+              <button @click="openCarousel(['assets/pics/travaux/carousel/1.png','assets/pics/travaux/carousel/2.png','assets/pics/travaux/carousel/3.png','assets/pics/travaux/carousel/4.png','assets/pics/travaux/carousel/5.png','assets/pics/travaux/carousel/6.png'])" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Déplier le carrousel →</button>
+            </div>
+            <div class="mt-5 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Entreprendre</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.06</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.17</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R2.19</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<div x-show="vm.open" x-cloak @keydown.escape.window="closeModal()"
+  class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm"
+  @click.self="closeModal()">
+  <div class="relative w-full max-w-4xl">
+    <button @click="closeModal()" class="absolute -top-12 right-0 text-bg/80 hover:text-bg transition-colors" aria-label="Fermer la vidéo">
+      <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <video x-ref="modalVideo" :src="vm.src" controls autoplay class="w-full rounded-2xl shadow-2xl bg-ink"></video>
+  </div>
+</div>
+
+<div x-show="im.open" x-cloak @keydown.escape.window="closeImage()"
+  class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm"
+  @click.self="closeImage()">
+  <button @click="closeImage()" class="fixed top-5 right-5 z-[110] text-bg/80 hover:text-bg transition-colors" aria-label="Fermer l'image">
+    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <img :src="im.src" alt="Image agrandie du projet" class="block w-auto max-w-full max-h-[85vh] mx-auto rounded-2xl shadow-2xl bg-bg object-contain">
+</div>
+
+<div x-show="cw.open" x-cloak @keydown.escape.window="closeCarousel()" @keydown.arrow-right.window="nextImg()" @keydown.arrow-left.window="prevImg()"
+  class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm"
+  @click.self="closeCarousel()">
+  <button @click="closeCarousel()" class="fixed top-5 right-5 z-[110] text-bg/80 hover:text-bg transition-colors" aria-label="Fermer le carrousel">
+    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <div class="relative inline-block max-w-3xl">
+    <img :src="cw.imgs[cw.i]" alt="Diapositive du carrousel de présentation" class="block w-auto max-w-full max-h-[78vh] mx-auto rounded-2xl shadow-2xl bg-bg object-contain">
+    <button @click="prevImg()" class="absolute right-full mr-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-bg/90 hover:bg-bg flex items-center justify-center shadow-lg transition-colors" aria-label="Diapositive précédente">
+      <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <button @click="nextImg()" class="absolute left-full ml-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-bg/90 hover:bg-bg flex items-center justify-center shadow-lg transition-colors" aria-label="Diapositive suivante">
+      <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="absolute -bottom-9 left-1/2 -translate-x-1/2 flex items-center gap-2">
+      <template x-for="(img, idx) in cw.imgs" :key="idx">
+        <button @click="cw.i = idx" class="w-2.5 h-2.5 rounded-full transition-colors" :class="cw.i === idx ? 'bg-bg' : 'bg-bg/40 hover:bg-bg/70'" :aria-label="'Aller à la diapositive ' + (idx + 1)"></button>
+      </template>
+    </div>
+  </div>
+</div>
+
+<footer class="border-t border-primary/10 bg-bg">
+  <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-ink/60 text-center">© <span id="yr"></span> Eliott. All rights reserved. <br> Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary transition-colors">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary transition-colors">ThemeWagon</a> • Modifié par Ethan CARERI</div>
+</footer>
+
+<script>
+function app() {
+  return {
+    mm: false, sc: false,
+    vm: { open: false, src: '' },
+    im: { open: false, src: '' },
+    cw: { open: false, imgs: [], i: 0 },
+    openImage(src) {
+      this.im.src = src;
+      this.im.open = true;
+      document.body.style.overflow = 'hidden';
+    },
+    closeImage() {
+      this.im.open = false;
+      this.im.src = '';
+      document.body.style.overflow = '';
+    },
+    openVideo(src) {
+      this.vm.src = src;
+      this.vm.open = true;
+      document.body.style.overflow = 'hidden';
+      this.$nextTick(() => this.$refs.modalVideo.play());
+    },
+    closeModal() {
+      this.$refs.modalVideo.pause();
+      this.vm.open = false;
+      this.vm.src = '';
+      document.body.style.overflow = '';
+    },
+    openCarousel(imgs) {
+      this.cw.imgs = imgs;
+      this.cw.i = 0;
+      this.cw.open = true;
+      document.body.style.overflow = 'hidden';
+    },
+    closeCarousel() {
+      this.cw.open = false;
+      this.cw.imgs = [];
+      document.body.style.overflow = '';
+    },
+    nextImg() {
+      if (this.cw.open) this.cw.i = (this.cw.i + 1) % this.cw.imgs.length;
+    },
+    prevImg() {
+      if (this.cw.open) this.cw.i = (this.cw.i - 1 + this.cw.imgs.length) % this.cw.imgs.length;
+    },
+    init() {
+      window.addEventListener('scroll', () => { this.sc = window.scrollY > 20; }, { passive: true });
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    }
+  }
+}
+</script>
+</body>
+</html>

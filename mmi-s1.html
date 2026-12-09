@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr" x-data="app()" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Projets MMI Semestre 1 - Ethan CARERI">
+<link rel="icon" type="image/svg+xml" href="assets/svg/logo.svg">
+<title>MMI S1 - Ethan CARERI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { display: ['Fredoka', 'sans-serif'], body: ['Roboto', 'sans-serif'] },
+      colors: { bg: '#F0F7EE', primary: '#023B2C', secondary: '#DFCEB2', ink: '#222222' },
+    },
+  },
+};
+</script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { font-family: 'Roboto', sans-serif; color: #222222; background: #F0F7EE; }
+  h1, h2, h3 { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+  .nl { position: relative; }
+  .nl::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: currentColor; transition: width .25s cubic-bezier(.4,0,.2,1); }
+  .nl:hover::after, .nl.on::after { width: 100%; }
+  [x-cloak] { display: none !important; }
+</style>
+</head>
+
+<body class="bg-bg text-ink antialiased">
+
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300" :class="sc ? 'pt-3' : ''">
+  <nav class="mx-auto flex items-center justify-between px-6 transition-all duration-300 relative"
+    :class="sc ? 'max-w-5xl h-12 bg-bg/90 backdrop-blur-md shadow-md shadow-primary/10 rounded-full border border-primary/10' : 'max-w-7xl h-16'"
+    aria-label="Navigation principale">
+    <a href="index.html" class="font-display font-semibold tracking-tight text-primary transition-all" :class="sc ? 'text-base' : 'text-xl'">
+      ethan<span class="text-secondary">.</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" role="list">
+      <li><a href="index.html" class="nl text-ink/70 hover:text-primary transition-colors">À propos</a></li>
+      <li><a href="mmi-s1.html" class="nl on text-primary">MMI S1</a></li>
+      <li><a href="mmi-s2.html" class="nl text-ink/70 hover:text-primary transition-colors">MMI S2</a></li>
+      <li><a href="personnelle.html" class="nl text-ink/70 hover:text-primary transition-colors">Mes réalisations</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 bg-primary text-bg font-medium rounded-full hover:bg-primary/90 transition-all"
+        :class="sc ? 'text-xs px-3.5 py-1.5' : 'text-sm px-5 py-2.5'">Me contacter</a>
+      <button @click="mm = !mm" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-primary/20" :aria-expanded="mm" aria-label="Menu">
+        <svg x-show="!mm" class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="mm" x-cloak class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak class="md:hidden mx-auto mt-2 max-w-5xl bg-bg border border-primary/10 rounded-2xl shadow-md shadow-primary/10">
+    <ul class="flex flex-col px-6 py-5 gap-4 text-base font-medium" role="list">
+      <li><a href="index.html" @click="mm = false" class="block text-ink/80">À propos</a></li>
+      <li><a href="mmi-s1.html" @click="mm = false" class="block text-primary">MMI S1</a></li>
+      <li><a href="mmi-s2.html" @click="mm = false" class="block text-ink/80">MMI S2</a></li>
+      <li><a href="personnelle.html" @click="mm = false" class="block text-ink/80">Mes réalisations</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="pt-40 pb-16">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="reveal text-xs font-medium text-primary/70 tracking-widest uppercase mb-3">Académique</p>
+      <h1 class="reveal text-5xl md:text-6xl text-primary mb-6">Projets MMI — Semestre 1</h1>
+      <p class="reveal text-ink/60 max-w-2xl mx-auto">Une sélection de mes projets de première année en MMI, semestre 1. Chaque projet a été une occasion d'apprendre et de me dépasser.</p>
+    </div>
+  </section>
+
+  <section class="pb-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/sae/102.PNG" alt="Analyse et stratégie de communication - SAE 101 / 102" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openImage('assets/pics/sae/102.PNG')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Agrandir l'image">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">SAE</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">101 / 102</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">SAE 101 / 102 — Analyse & Stratégie de communication</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Audit d'un site web existant et formulation de recommandations stratégiques pour améliorer sa communication. Analyse de l'existant, identification des axes d'amélioration et rédaction d'un dossier de préconisations en groupe.</p>
+            <div class="flex flex-wrap gap-3 mt-auto">
+              <a href="./sae/saeS1/SAE 102 - BRUNNER Arnaud, HARCHAOUI Sofiane, CONDE Axel, CARERI Ethan.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Voir le PDF de la SAE 102 →</a>
+            </div>
+            <div class="mt-5 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Comprendre</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Concevoir</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.01</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.02</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.03</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.04</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.05</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.06</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.09</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.14</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.16</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/sae/103.PNG" alt="Affiche réalisée pour la SAE 103" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openImage('assets/pics/sae/103.PNG')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Agrandir l'image">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">SAE</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">103</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">SAE 103 — Création d'affiches : IA & Illustrator</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Projet de création graphique en deux séries d'affiches : une série générée avec l'intelligence artificielle (univers Playmobil) et une série vectorielle réalisée à la main sous Adobe Illustrator (univers des doigts). Travail sur la composition, la typographie et l'identité visuelle.</p>
+            <div class="flex flex-wrap gap-4 mt-auto">
+              <a href="./sae/saeS1/SAE103IACareriHarchaoui.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Affiches IA →</a>
+              <a href="./sae/saeS1/SAE103mainCarerIHarchaoui.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Affiches Illustrator →</a>
+            </div>
+            <div class="mt-5 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.08</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.09</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.14</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <video src="assets/vids/sae/S1/SAE104-un-dernier-souffle.mp4" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="Court-métrage Un dernier souffle, prévention sur le vapotage (SAE 104)"></video>
+            <button @click="openVideo('assets/vids/sae/S1/SAE104-un-dernier-souffle.mp4')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Visionner le court-métrage Un dernier souffle">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">SAE</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">104</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">Un dernier souffle</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Court-métrage de sensibilisation aux dangers du vapotage chez les jeunes. Écriture du scénario, réalisation, prise de vue et montage vidéo en équipe.</p>
+            <div class="mt-auto pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.01</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.07</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.10</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.14</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/sae/106.PNG" alt="Production de la SAE 106 - gestion de projet et communication" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openImage('assets/pics/sae/106.PNG')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Agrandir l'image">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">SAE</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">106</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">SAE 106 — Gestion de projet & Communication</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Projet de gestion et développement de la communication visuelle et technique en équipe. Un sprint riche en apprentissages méthodologiques.</p>
+            <div class="flex flex-wrap gap-3 mt-auto">
+              <a href="./sae/saeS1/SAE106_CARIERI_MURANO_PIERRE--DELACROIX.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Consulter la SAE 106 →</a>
+            </div>
+            <div class="mt-5 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Entreprendre</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.01</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.02</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.06</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.15</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.16</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.17</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/sae/101.PNG" alt="Screenshot de l'application de cartographie du réseau STAN (SAE 105)" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openImage('assets/pics/sae/101.PNG')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Agrandir l'image">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">SAE</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">105</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">SAE 105 — Cartographie du réseau STAN</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Application web interactive de cartographie des transports en commun (réseau STAN). Affichage des arrêts, des lignes et des informations trafic en temps réel à l'aide de la bibliothèque Leaflet.</p>
+            <div class="flex flex-wrap gap-3 mt-auto">
+              <a href="https://webetu.iutnc.univ-lorraine.fr/~e43147u/sae105/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Ouvrir le site →</a>
+            </div>
+            <div class="mt-5 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Développer</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.11</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.12</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.13</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <video src="assets/vids/travaux/S1/InterviewMicroTrotoir.mp4" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" aria-label="Vidéo de l'interview micro-trottoir réalisée en groupe"></video>
+            <button @click="openVideo('assets/vids/travaux/S1/InterviewMicroTrotoir.mp4')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Visionner le micro-trottoir">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full font-medium">Travail</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">Audiovisuel S1</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">Micro-trottoir & Interview</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Réalisation audiovisuelle en groupe : un micro-trottoir et son interview. Captation, cadrage et montage pour produire un reportage court (Brunner, Careri, Conde, Mardjali).</p>
+            <div class="mt-auto pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.07</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.10</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.14</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/travaux/coverAlbum.PNG" alt="Pochette d'album réalisée sous Adobe Photoshop" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openImage('assets/pics/travaux/coverAlbum.PNG')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Agrandir l'image">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full font-medium">Travail</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">Graphisme S1</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">Pochette d'album</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Création de pochettes d'album sous Adobe Photoshop. Travail de retouche, de composition et de montage photo pour produire une identité visuelle cohérente. L'image présente l'une des pochettes réalisées.</p>
+            <div class="mt-auto pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Exprimer</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.08</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.09</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal card-h group flex flex-col bg-bg rounded-2xl overflow-hidden border border-primary/10 hover:border-primary/40 shadow-sm">
+          <div class="pf w-full h-48 shrink-0 relative">
+            <img src="assets/pics/travaux/abecedaire.PNG" alt="Abécédaire personnel du Portfolio S1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+            <button @click="openImage('assets/pics/travaux/abecedaire.PNG')" class="absolute inset-0 flex items-center justify-center bg-ink/20 opacity-0 hover:opacity-100 transition-opacity duration-300 cursor-pointer" aria-label="Agrandir l'image">
+              <div class="w-14 h-14 rounded-full bg-bg/90 flex items-center justify-center shadow-lg">
+                <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-4 12h2a2 2 0 002-2v-2"/></svg>
+              </div>
+            </button>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="mb-3">
+              <span class="inline-block text-xs bg-secondary/60 text-primary px-3 py-1 rounded-full font-medium">Travail</span>
+              <span class="inline-block text-xs text-ink/50 ml-2">Portfolio S1</span>
+            </div>
+            <h2 class="text-xl font-display font-semibold text-primary mb-3">Portfolio S1 — Abécédaire & Bilan de compétences</h2>
+            <p class="text-sm text-ink/70 leading-relaxed mb-6 flex-grow">Mon premier bilan de compétences : retour sur mes acquis, mes envies et ma vision du web via un abécédaire et un questionnaire de profil.</p>
+            <div class="flex flex-wrap gap-4 mt-auto">
+              <a href="assets/pics/travaux/abecedaire.PNG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Abécédaire →</a>
+              <a href="assets/pics/travaux/questionnaire.PNG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-primary nl">Questionnaire →</a>
+            </div>
+            <div class="mt-5 pt-4 border-t border-primary/10">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wide text-primary bg-primary/10 px-2 py-0.5 rounded-full">Entreprendre</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.06</span>
+                <span class="text-[10px] text-ink/50 border border-primary/10 rounded px-1.5 py-0.5">R1.17</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<div x-show="vm.open" x-cloak @keydown.escape.window="closeModal()"
+  class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm"
+  @click.self="closeModal()">
+  <div class="relative w-full max-w-4xl">
+    <button @click="closeModal()" class="absolute -top-12 right-0 text-bg/80 hover:text-bg transition-colors" aria-label="Fermer la vidéo">
+      <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <video x-ref="modalVideo" :src="vm.src" controls autoplay class="w-full rounded-2xl shadow-2xl bg-ink"></video>
+  </div>
+</div>
+
+<div x-show="im.open" x-cloak @keydown.escape.window="closeImage()"
+  class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/80 backdrop-blur-sm"
+  @click.self="closeImage()">
+  <button @click="closeImage()" class="fixed top-5 right-5 z-[110] text-bg/80 hover:text-bg transition-colors" aria-label="Fermer l'image">
+    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <img :src="im.src" alt="Image agrandie du projet" class="block w-auto max-w-full max-h-[85vh] mx-auto rounded-2xl shadow-2xl bg-bg object-contain">
+</div>
+
+<footer class="border-t border-primary/10 bg-bg">
+  <div class="max-w-6xl mx-auto px-6 py-8 text-sm text-ink/60 text-center">© <span id="yr"></span> Eliott. All rights reserved. <br> Developed by <a href="https://lbegey78.gumroad.com/" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary transition-colors">Laurent Begey</a> • Distributed by <a href="https://themewagon.com/" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary transition-colors">ThemeWagon</a> • Modifié par Ethan CARERI</div>
+</footer>
+
+<script>
+function app() {
+  return {
+    mm: false, sc: false,
+    vm: { open: false, src: '' },
+    im: { open: false, src: '' },
+    openImage(src) {
+      this.im.src = src;
+      this.im.open = true;
+      document.body.style.overflow = 'hidden';
+    },
+    closeImage() {
+      this.im.open = false;
+      this.im.src = '';
+      document.body.style.overflow = '';
+    },
+    openVideo(src) {
+      this.vm.src = src;
+      this.vm.open = true;
+      document.body.style.overflow = 'hidden';
+      this.$nextTick(() => this.$refs.modalVideo.play());
+    },
+    closeModal() {
+      this.$refs.modalVideo.pause();
+      this.vm.open = false;
+      this.vm.src = '';
+      document.body.style.overflow = '';
+    },
+    init() {
+      window.addEventListener('scroll', () => { this.sc = window.scrollY > 20; }, { passive: true });
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    }
+  }
+}
+</script>
+</body>
+</html>
